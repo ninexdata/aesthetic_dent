@@ -6,7 +6,10 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.setAttribute('aria-label', open ? btn.dataset.closeLabel : btn.dataset.openLabel);
       menu.hidden = !open;
+      if (backdrop) backdrop.hidden = !open;
     };
+    var backdrop = document.querySelector('.menu-backdrop');
+    if (backdrop) backdrop.addEventListener('click', function () { setOpen(false); });
     btn.addEventListener('click', function () {
       setOpen(btn.getAttribute('aria-expanded') !== 'true');
     });
@@ -47,6 +50,12 @@
     dots.forEach(function (d, i) {
       d.addEventListener('click', function () {
         track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      });
+    });
+    document.querySelectorAll('.rev-arrow').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var step = cards[0].getBoundingClientRect().width + 12;
+        track.scrollBy({ left: step * Number(a.dataset.dir), behavior: 'smooth' });
       });
     });
     track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
