@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.DOMEN.rs/sitemap.xml
+Sitemap: https://ninexdata.github.io/aesthetic_dent/sitemap.xml
