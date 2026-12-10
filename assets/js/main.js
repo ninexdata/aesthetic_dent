@@ -16,6 +16,9 @@
     menu.addEventListener('click', function (ev) {
       if (ev.target.closest('a')) setOpen(false);
     });
+    document.addEventListener('click', function (ev) {
+      if (btn.getAttribute('aria-expanded') === 'true' && !menu.contains(ev.target) && !btn.contains(ev.target)) setOpen(false);
+    });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') setOpen(false);
     });
